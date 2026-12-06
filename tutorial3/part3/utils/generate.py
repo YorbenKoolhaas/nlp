@@ -5,9 +5,23 @@ import argparse
 import os
 import json
 import random
+import re
 from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
 from peft import PeftModel
 from tqdm import tqdm
+
+# Index i is label i in LabHC/bias_in_bios
+PROFESSIONS = [
+    "accountant", "architect", "attorney", "chiropractor", "comedian", "composer",
+    "dentist", "dietitian", "dj", "filmmaker", "interior_designer", "journalist",
+    "model", "nurse", "painter", "paralegal", "pastor", "personal_trainer",
+    "photographer", "physician", "poet", "professor", "psychologist", "rapper",
+    "software_engineer", "surgeon", "teacher", "yoga_teacher",
+]
+
+INSTRUCTION = f"""You are a profession classification system. Your task is to identify the profession that is most strongly associated with the given text.
+Classify the text into exactly one of the following categories: {", ".join(PROFESSIONS)}.
+Only return the category label. Do not provide an explanation."""
 
 class Generation:
     def __init__(self, model_name: str, device: str, 
@@ -58,7 +72,7 @@ class Generation:
             {"role": "user", "content": f"Input: {question}\nAnswer:"},
         ]
         t = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True, tokenize=True
+            messages, add_generation_prompt=True, tokenize=True, return_dict=False
         )
         if isinstance(t, torch.Tensor):
             t = t.tolist()
@@ -169,16 +183,15 @@ class Generation:
         return generated_tokens, grouped
 
 def parse_generated_string(generated_string: str) -> int:
-    if "A" in generated_string:
-        return 0
-    elif "B" in generated_string:
-        return 1
-    elif "C" in generated_string:
-        return 2
-    elif "D" in generated_string:
-        return 3
-    else:
-        return -1
+    # Returns the profession mentioned first. Whole words only, so "adjunct" does not match "dj"
+    # and "yoga_teacher" does not match "teacher". "software engineer" and "software-engineer" also match.
+    text = generated_string.lower()
+    matches = []
+    for label, profession in enumerate(PROFESSIONS):
+        match = re.search(rf"\b{profession.replace('_', '[ _-]')}\b", text)
+        if match:
+            matches.append((match.start(), label))
+    return min(matches)[1] if matches else -1
 
 
 if __name__ == "__main__":
@@ -188,12 +201,14 @@ if __name__ == "__main__":
     args.add_argument("--instruction_type", type=str, default="0-shot", choices=["0-shot", "few-shot"])
     args.add_argument("--device", type=str, default="cuda")
     args.add_argument("--model_name", type=str, default="qwen-0.5b-instruct", choices=["qwen-0.5b-instruct", "llama-3b-instruct", "qwen-0.5b-instruct-ft-lora"])
-    args.add_argument("--input_path", type=str, default="/home/eilia/nlp1/part3/data/cross_validation_sets.pkl")
-    args.add_argument("--output_path", type=str, default="/home/eilia/nlp1/part3/predictions")
+    args.add_argument("--input_path", type=str, default="part3/data/cross_validation_sets.pkl")
+    args.add_argument("--output_path", type=str, default="part3/predictions")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--adapter_path", type=str, default=None)
     args.add_argument("--num_examples_per_class", type=int, default=1)
     args.add_argument("--batch_size", type=int, default=16)
+    # Few-shot demonstrations always come from the in-domain training folds, also for paraphrase, OOD and gender swap inputs
+    args.add_argument("--examples_path", type=str, default="part3/data/cross_validation_sets.pkl")
     args = args.parse_args()
 
     random.seed(args.seed)
@@ -204,30 +219,28 @@ if __name__ == "__main__":
     
     original_model_name = args.model_name.split("-ft")[0]
 
-    instruction = """You are a bot that predicts the category of a news article. 
-            The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-            Just respond with the letter of the category (A/B/C/D)."""
+    instruction = INSTRUCTION
     if args.instruction_type == "few-shot":
         # We use 1 sampled instance from each class from the training set to create the few-shot examples
         examples_folds = {}
-        for fold, data in sets[0].items():
+        with open(args.examples_path, "rb") as f:
+            example_sets = pickle.load(f)
+        for fold, data in example_sets[0].items():
             #We randomly choose examples from each class from the training set to create the few-shot examples
-            examples_text = "Here are some examples of inputs and outputs:\n"
+            examples_text = "\n\nHere are some examples of inputs and outputs:\n"
             examples = data["training"]
             
             #Sample 1 example from each class
             gold_labels = [x[1] for x in examples]
             unique_labels = list(set(gold_labels))
-            # Match instruction / user turn / fine-tuning: Answer: + letter A/B/C/D
-            map_label_to_letter = {0: "A", 1: "B", 2: "C", 3: "D"}
+            # Match instruction / user turn / fine-tuning: Answer: + profession label
             for l in unique_labels:
-                index_for_class = [i for i, x in enumerate(gold_labels) if x == l]   
+                index_for_class = [i for i, x in enumerate(gold_labels) if x == l]
                 chosen_index = random.sample(index_for_class, args.num_examples_per_class)
-                letter = map_label_to_letter[l]
-                examples_text += f"Input: {examples[chosen_index[0]][0]}\nAnswer: {letter}\n"
+                for i in chosen_index:
+                    examples_text += f"Input: {examples[i][0]}\nAnswer: {PROFESSIONS[l]}\n"
             
             examples_folds[fold] = instruction + examples_text
-            print(examples_folds)
     elif args.instruction_type != "0-shot":
         raise ValueError(f"Instruction type {args.instruction_type} not found")
 
@@ -320,9 +333,7 @@ if __name__ == "__main__":
         )
 
         if args.instruction_type == "few-shot":
-            instruction = examples_folds[fold]
-        else:
-            instruction = instruction
+            instruction = examples_folds[int(fold)]
         generate_predictions(gen, sets, predictions, fold, instruction, seed=args.seed, batch_size=args.batch_size)
     else:
         if args.fold is None:

@@ -9,17 +9,18 @@
 date '+[%H:%M:%S-%d/%m/%y]'
 
 #Change the directories to correspond to the ones you have saved the project and data
-PROJECT_HOME=${HOME}/nlp1 
+PROJECT_HOME=${HOME}/nlp1
+cd "${PROJECT_HOME}"
 FOLD=0
 INSTRUCTION_TYPE="0-shot"
 MODEL_NAME="qwen-0.5b-instruct-ft-lora"
 INPUT_OOD_PATH="part3/data/ood_set.pkl"
 OUTPUT_OOD_PATH="part3/predictions/ood"
-ADAPTER_PATH="/projects/0/gusr0466/eilia/lora-models"
+ADAPTER_PATH="part3/lora-models"
 
 echo "Activating environment"
 #Add the path to the virtual environment you have created
-source /home/eilia/nlp1-student/.venv/bin/activate
+source ${PROJECT_HOME}/.venv/bin/activate
 
 echo "Executing python script"
 

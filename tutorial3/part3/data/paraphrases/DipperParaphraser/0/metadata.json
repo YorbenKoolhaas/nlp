@@ -1,0 +1,1 @@
+{"paraphrase_model": "DipperParaphraser", "fold": 0, "lex_diversity": 40, "order_diversity": 20, "top_p": 0.75, "top_k": null, "max_length": 512, "do_sample": true, "num_samples_per_class": 20}
