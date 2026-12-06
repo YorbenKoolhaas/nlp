@@ -167,9 +167,9 @@ if __name__ == "__main__":
     args.add_argument("--fold", type=int, default=None)
     args.add_argument("--device", type=str, default="cuda")
     args.add_argument("--model_name", type=str, default="qwen-0.5b-instruct")
-    args.add_argument("--input_path", type=str, default="/home/eilia/nlp1/part3/data/cross_validation_sets.pkl")
+    args.add_argument("--input_path", type=str, default="./data/cross_validation_sets.pkl")
     args.add_argument("--use_bf16", action=argparse.BooleanOptionalAction, default=True)
-    args.add_argument("--output_dir", type=str, default="/home/eilia/nlp1/part3/lora-models")
+    args.add_argument("--output_dir", type=str, default="./lora-models")
     args.add_argument("--seed", type=int, default=0)
     args.add_argument("--num_train_epochs", type=int, default=1)
     args.add_argument("--per_device_train_batch_size", type=int, default=64)
@@ -218,9 +218,3 @@ if __name__ == "__main__":
     else:
         for fold in folds.keys():
             training_set_from_cross_validation_sets(folds=folds, fold=fold, output_dir=args.output_dir)
-
-        
-
-        
-        
-        
