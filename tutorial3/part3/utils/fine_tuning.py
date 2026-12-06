@@ -211,9 +211,3 @@ if __name__ == "__main__":
     else:
         for fold in folds.keys():
             training_set_from_cross_validation_sets(folds=folds, fold=fold, output_dir=args.output_dir)
-
-        
-
-        
-        
-        
