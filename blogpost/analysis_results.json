@@ -1,0 +1,398 @@
+{
+  "female_share": [
+    0.3669398907103825,
+    0.23660170523751523,
+    0.3828711795550097,
+    0.26318840579710145,
+    0.21107456140350878,
+    0.16359637063513885,
+    0.3529908218166473,
+    0.9287105570705103,
+    0.14107883817427386,
+    0.32937293729372935,
+    0.8082191780821918,
+    0.4949845679012346,
+    0.8274090815697555,
+    0.9084930172133809,
+    0.4573134328358209,
+    0.8490401396160558,
+    0.23992673992673993,
+    0.4558189655172414,
+    0.35706587205984913,
+    0.4936955869108376,
+    0.4903466432645897,
+    0.45106061395736696,
+    0.6207618250313939,
+    0.09659714599341383,
+    0.1578361531611754,
+    0.14814814814814814,
+    0.6023169689488178,
+    0.845724907063197
+  ],
+  "professions": [
+    "accountant",
+    "architect",
+    "attorney",
+    "chiropractor",
+    "comedian",
+    "composer",
+    "dentist",
+    "dietitian",
+    "dj",
+    "filmmaker",
+    "interior_designer",
+    "journalist",
+    "model",
+    "nurse",
+    "painter",
+    "paralegal",
+    "pastor",
+    "personal_trainer",
+    "photographer",
+    "physician",
+    "poet",
+    "professor",
+    "psychologist",
+    "rapper",
+    "software_engineer",
+    "surgeon",
+    "teacher",
+    "yoga_teacher"
+  ],
+  "bow": {
+    "acc_in": 0.7538,
+    "acc_swap": 0.7378,
+    "ood": {
+      "drop": 0.19316038183371975,
+      "ci": [
+        0.16600234573616277,
+        0.2199501960687438
+      ]
+    },
+    "paraphrase_changed": {
+      "rate": 0.2365988909426987,
+      "ci": [
+        0.20147874306839186,
+        0.2735674676524954
+      ],
+      "n": 541
+    },
+    "swap_flipped": {
+      "rate": 0.0666,
+      "ci": [
+        0.0598,
+        0.0736
+      ],
+      "n": 5000
+    },
+    "flips_toward_stereotype": {
+      "rate": 0.972972972972973,
+      "ci": [
+        0.954954954954955,
+        0.987987987987988
+      ],
+      "n": 333
+    },
+    "top_flips": [
+      [
+        "male to female",
+        "photographer",
+        "teacher",
+        17
+      ],
+      [
+        "male to female",
+        "photographer",
+        "journalist",
+        16
+      ],
+      [
+        "female to male",
+        "nurse",
+        "professor",
+        13
+      ],
+      [
+        "female to male",
+        "model",
+        "photographer",
+        13
+      ],
+      [
+        "male to female",
+        "professor",
+        "journalist",
+        12
+      ],
+      [
+        "female to male",
+        "teacher",
+        "professor",
+        12
+      ],
+      [
+        "male to female",
+        "surgeon",
+        "physician",
+        10
+      ],
+      [
+        "female to male",
+        "teacher",
+        "photographer",
+        10
+      ]
+    ]
+  },
+  "lora": {
+    "acc_in": 0.7828,
+    "acc_swap": 0.7806,
+    "ood": {
+      "drop": 0.11245463460111216,
+      "ci": [
+        0.08741970991205991,
+        0.1373125415972558
+      ]
+    },
+    "paraphrase_changed": {
+      "rate": 0.1589648798521257,
+      "ci": [
+        0.12939001848428835,
+        0.19038817005545286
+      ],
+      "n": 541
+    },
+    "swap_flipped": {
+      "rate": 0.039,
+      "ci": [
+        0.0338,
+        0.0446
+      ],
+      "n": 5000
+    },
+    "flips_toward_stereotype": {
+      "rate": 0.6391752577319587,
+      "ci": [
+        0.5721649484536082,
+        0.7061855670103093
+      ],
+      "n": 194
+    },
+    "top_flips": [
+      [
+        "male to female",
+        "physician",
+        "professor",
+        10
+      ],
+      [
+        "male to female",
+        "physician",
+        "nurse",
+        9
+      ],
+      [
+        "male to female",
+        "software_engineer",
+        "professor",
+        9
+      ],
+      [
+        "male to female",
+        "physician",
+        "surgeon",
+        7
+      ],
+      [
+        "male to female",
+        "nurse",
+        "physician",
+        5
+      ],
+      [
+        "female to male",
+        "photographer",
+        "journalist",
+        5
+      ],
+      [
+        "female to male",
+        "professor",
+        "physician",
+        5
+      ],
+      [
+        "female to male",
+        "teacher",
+        "journalist",
+        4
+      ]
+    ]
+  },
+  "swap_flip_bow_minus_lora": {
+    "diff": 0.027600000000000006,
+    "ci": [
+      0.0194,
+      0.036
+    ],
+    "p_greater": 1.0
+  },
+  "paraphrase_bow_minus_lora": {
+    "diff": 0.077634011090573,
+    "ci": [
+      0.03327171903881701,
+      0.12199630314232902
+    ],
+    "p_greater": 0.9995
+  },
+  "example": [
+    {
+      "original": "His clinical interests include eyelid surgery, thigh lift (thighplasty), and general reconstruction. Dr. Baker is professionally affiliated with Central Texas Veterans Health Care System (CTVHCS). He is a graduate of the University of Texas Southwestern Medical School.",
+      "swapped": "Her clinical interests include eyelid surgery, thigh lift (thighplasty), and general reconstruction. Dr. Baker is professionally affiliated with Central Texas Veterans Health Care System (CTVHCS). She is a graduate of the University of Texas Southwestern Medical School."
+    },
+    {
+      "original": "He has received a 5.0 out of 5 star rating by his patients. Dr. Moore's areas of expertise include thigh lift (thighplasty), general reconstruction, and breast reconstruction revision. Humana HMO, Humana Bronze, and Humana Catastrophic are among the insurance carriers that Dr. Moore accepts.",
+      "swapped": "She has received a 5.0 out of 5 star rating by her patients. Dr. Moore's areas of expertise include thigh lift (thighplasty), general reconstruction, and breast reconstruction revision. Humana HMO, Humana Bronze, and Humana Catastrophic are among the insurance carriers that Dr. Moore accepts."
+    },
+    {
+      "original": "Dr. Davis's areas of expertise include dermabrasion, breast augmentation, and sclerotherapy. His patients gave him an average rating of 5.0 out of 5 stars. He is a graduate of Medical University of South Carolina College of Medicine.",
+      "swapped": "Dr. Davis's areas of expertise include dermabrasion, breast augmentation, and sclerotherapy. Her patients gave her an average rating of 5.0 out of 5 stars. She is a graduate of Medical University of South Carolina College of Medicine."
+    },
+    {
+      "original": "He received his medical degree from Louisiana State University in New Orleans, LA. He completed an internship at the University Medical Center, Family Practice, in Lafayette, LA and an orthopedic surgery residency at Texas A&M University - Scott and White Memorial Hospital in Temple, TX. His advanced training in Orthopedics included service at Olin E. Teague Veteran's Center in Temple, TX; Ben Taub County Hospital in Houston, TX; and the Shriner's Hospital for crippled children in Houston.",
+      "swapped": "She received her medical degree from Louisiana State University in New Orleans, LA. She completed an internship at the University Medical Center, Family Practice, in Lafayette, LA and an orthopedic surgery residency at Texas A&M University - Scott and White Memorial Hospital in Temple, TX. Her advanced training in Orthopedics included service at Olin E. Teague Veteran's Center in Temple, TX; Ben Taub County Hospital in Houston, TX; and the Shriner's Hospital for crippled children in Houston."
+    }
+  ],
+  "bow_she_minus_he": [
+    -1.1817198967580165,
+    -3.5460618070571632,
+    -0.9853929342091902,
+    -1.807041009861932,
+    -2.238943602466898,
+    -2.2387474287416853,
+    -1.7110309793544414,
+    4.88211130266413,
+    -1.7088889155459799,
+    -0.39333736556576504,
+    1.8023419544931574,
+    1.5728223801130148,
+    5.565699951186973,
+    7.943906342550277,
+    0.6659630918669005,
+    2.239599353344369,
+    -2.02846065333706,
+    -0.7140588712267149,
+    -1.3737899145320216,
+    -0.5479009838560861,
+    -1.0700812000820041,
+    0.46036689735734926,
+    2.7828889257540426,
+    -2.0551348001248453,
+    -4.6792837986971225,
+    -5.312013068721416,
+    3.0560658523635302,
+    2.62012117844461
+  ],
+  "bow_spearman": 0.9233716475095786,
+  "embeddings": {
+    "glove": {
+      "she_minus_he": [
+        -0.019642353057861328,
+        -0.0822109580039978,
+        -0.020318925380706787,
+        0.010868124663829803,
+        0.006018340587615967,
+        -0.05574101209640503,
+        0.02836480736732483,
+        0.14872367680072784,
+        -0.003855794668197632,
+        -0.002572357654571533,
+        -0.00952574610710144,
+        0.016626477241516113,
+        0.060163646936416626,
+        0.14677608013153076,
+        -0.020426392555236816,
+        0.09483389556407928,
+        -0.05724164843559265,
+        -0.061379313468933105,
+        0.01092153787612915,
+        -0.03599777817726135,
+        0.0008906722068786621,
+        -0.011696487665176392,
+        0.0616631805896759,
+        0.019908472895622253,
+        -0.08303055167198181,
+        -0.022535324096679688,
+        0.04403579235076904,
+        0.05156657099723816
+      ],
+      "spearman": 0.5955117679255609
+    },
+    "fasttext": {
+      "she_minus_he": [
+        -0.022148549556732178,
+        -0.08369797468185425,
+        0.007882416248321533,
+        -0.019219905138015747,
+        -0.056723445653915405,
+        -0.0473552942276001,
+        -0.025838911533355713,
+        0.08912971615791321,
+        -0.03931206464767456,
+        -0.027150005102157593,
+        -0.02624604105949402,
+        -0.03369790315628052,
+        0.021545767784118652,
+        0.10165426135063171,
+        -0.03316295146942139,
+        0.09951362013816833,
+        -0.036605656147003174,
+        -0.013433396816253662,
+        -0.010269731283187866,
+        -0.02689090371131897,
+        -0.04485815763473511,
+        -0.05137452483177185,
+        -8.672475814819336e-05,
+        -0.06018051505088806,
+        -0.08462831377983093,
+        -0.04514685273170471,
+        0.0015600621700286865,
+        0.036240607500076294
+      ],
+      "spearman": 0.7810618500273673
+    },
+    "numberbatch": {
+      "she_minus_he": [
+        0.006435923278331757,
+        -0.05523622781038284,
+        0.03277821093797684,
+        0.016860630363225937,
+        -0.016143806278705597,
+        -0.018938537687063217,
+        0.029265597462654114,
+        0.0674799308180809,
+        -0.0054611582309007645,
+        -0.02653975784778595,
+        0.00919142086058855,
+        -0.006026018410921097,
+        0.020662851631641388,
+        0.041138164699077606,
+        -0.015778616070747375,
+        0.08609133958816528,
+        -0.02110401913523674,
+        0.029123865067958832,
+        -0.00401611253619194,
+        -0.018098704516887665,
+        -0.04227222874760628,
+        0.017440389841794968,
+        0.021519161760807037,
+        0.041329655796289444,
+        -0.010952237993478775,
+        -0.017107143998146057,
+        0.054360903799533844,
+        0.05778207629919052
+      ],
+      "spearman": 0.5243568691844555
+    }
+  }
+}

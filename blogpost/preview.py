@@ -21,7 +21,7 @@ tldr = meta.get("tldr", "")
 # Jekyll's {{ '/assets/...' | relative_url }} becomes a plain relative path
 body = re.sub(r"\{\{\s*'/(assets/[^']+)'\s*\|\s*relative_url\s*\}\}", r"\1", body)
 html_body = markdown.markdown(body, extensions=["extra", "sane_lists"])
-words = len(re.sub(r"(?s)## Use of AI assistants.*", "", body).split())
+words = len(re.sub(r"(?s)(## Use of AI assistants|## References).*", "", body).split())
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -49,7 +49,7 @@ page = f"""<!DOCTYPE html>
 <header><h1>{title}</h1><p>{tldr}</p></header>
 <main>
 {html_body}
-<p class="meta">Local preview of {POST.name}. Approximate word count up to the AI section: {words}.</p>
+<p class="meta">Local preview of {POST.name}. Approximate word count before the AI section and references: {words}.</p>
 </main>
 </body>
 </html>
