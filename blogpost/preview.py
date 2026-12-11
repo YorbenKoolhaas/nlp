@@ -49,7 +49,7 @@ page = f"""<!DOCTYPE html>
 <header><h1>{title}</h1><p>{tldr}</p></header>
 <main>
 {html_body}
-<p class="meta">Local preview of {POST.name}. Approximate word count before the AI section and references: {words}.</p>
+<p class="meta">Local preview of {POST.name}. Approximate word count before references: {words}.</p>
 </main>
 </body>
 </html>
